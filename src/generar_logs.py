@@ -21,6 +21,9 @@ for i in range(16):
     fecha = ataque + timedelta(seconds=20 * i)
     eventos.append((fecha, "admin", "203.0.113.50", int(i == 15)))
 
+# Acceso fuera de horario
+eventos.append((datetime(2026, 1, 5, 2, 30), "marta", "192.168.1.15", 1))
+
 salida = Path(__file__).parent.parent / "data" / "accesos.csv"
 salida.parent.mkdir(exist_ok=True)
 with salida.open("w", newline="") as f:

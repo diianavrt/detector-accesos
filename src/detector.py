@@ -35,6 +35,8 @@ def detectar(con):
                 print(f"[CRITICO] {fecha}: {ip} entro como '{usuario}' tras {len(recientes)} fallos")
             recientes.clear()
             avisadas.discard(ip)
+            if not 7 <= momento.hour < 19:
+                print(f"[AVISO] {fecha}: acceso de '{usuario}' fuera de horario desde {ip}")
         else:
             recientes.append(momento)
             if len(recientes) >= LIMITE and ip not in avisadas:
