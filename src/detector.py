@@ -1,5 +1,6 @@
 import csv
 import sqlite3
+import sys
 from collections import defaultdict, deque
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -12,7 +13,7 @@ VENTANA = timedelta(minutes=10)
 def cargar(con):
     con.execute("DROP TABLE IF EXISTS accesos")
     con.execute("CREATE TABLE accesos (fecha TEXT, usuario TEXT, ip TEXT, exito INTEGER)")
-    with open(DATA / "accesos.csv", newline="") as f:
+    with open(sys.argv[1] if len(sys.argv) > 1 else DATA / "accesos.csv", newline="") as f:
         con.executemany(
             "INSERT INTO accesos VALUES (:fecha, :usuario, :ip, :exito)",
             csv.DictReader(f),
